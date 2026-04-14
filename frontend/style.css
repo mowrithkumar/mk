@@ -1,0 +1,44 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background: #f0f4ff; color: #333; }
+header { background: #1a237e; color: white; padding: 20px 40px; }
+header h1 { font-size: 24px; }
+header p { font-size: 14px; opacity: 0.8; }
+main { max-width: 900px; margin: 30px auto; padding: 0 20px; }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+.stat-card { background: white; border-radius: 10px; padding: 20px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.stat-card .num { font-size: 32px; font-weight: 700; color: #1a237e; }
+.stat-card .lbl { font-size: 13px; color: #666; margin-top: 4px; }
+
+.card { background: white; border-radius: 10px; padding: 24px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+.card h2 { font-size: 18px; margin-bottom: 16px; color: #1a237e; }
+
+.form-row { margin-bottom: 14px; }
+.form-row label { display: block; font-size: 13px; color: #555; margin-bottom: 5px; }
+.form-row input, .form-row select { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }
+
+.btn-primary { background: #1a237e; color: white; border: none; padding: 12px 28px; border-radius: 6px; font-size: 15px; cursor: pointer; margin-top: 8px; }
+.btn-primary:hover { background: #283593; }
+
+.result-box { margin-top: 20px; padding: 16px; border-radius: 8px; font-size: 15px; }
+.result-box.fraud { background: #ffebee; border-left: 4px solid #e53935; color: #b71c1c; }
+.result-box.safe { background: #e8f5e9; border-left: 4px solid #43a047; color: #1b5e20; }
+.result-box .explain { font-size: 13px; margin-top: 10px; opacity: 0.85; }
+.hidden { display: none; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { background: #f5f5f5; padding: 10px; text-align: left; font-weight: 600; }
+td { padding: 10px; border-bottom: 1px solid #eee; }
+.badge-fraud { background: #ffcdd2; color: #b71c1c; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+.badge-safe { background: #c8e6c9; color: #1b5e20; padding: 3px 8px; border-radius: 4px; font-size: 12px; }
+.del-btn { background: none; border: 1px solid #e53935; color: #e53935; padding: 4px 10px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+
+body.dark { background: #121212; color: #e0e0e0; }
+body.dark header { background: #0d0d0d; }
+body.dark .card { background: #1e1e1e; box-shadow: none; border: 1px solid #333; }
+body.dark .stat-card { background: #1e1e1e; box-shadow: none; }
+body.dark table th { background: #2a2a2a; color: #ccc; }
+body.dark table td { border-bottom: 1px solid #333; color: #ccc; }
+body.dark input, body.dark select { background: #2a2a2a; color: #e0e0e0; border-color: #444; }
+body.dark .result-box.fraud { background: #3b1010; }
+body.dark .result-box.safe  { background: #0f2b0f; }

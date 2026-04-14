@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fraud Detection System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div id="fraudAlert" style="display:none;background:#e53935;color:white;
+  text-align:center;padding:12px;font-size:15px;font-weight:600;
+  animation:slideDown 0.4s ease">
+  FRAUD ALERT: Suspicious transaction detected!
+</div>
+
+<style>
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+</style>
+
+<header style="display:flex;justify-content:space-between;align-items:center">
+  <div>
+    <h1>AI Fraud Detection System</h1>
+    <p>Powered by Explainable Machine Learning</p>
+  </div>
+  <button onclick="toggleDark()" id="darkBtn"
+    style="background:white;color:#1a237e;border:none;padding:8px 16px;
+    border-radius:6px;cursor:pointer;font-weight:600">
+    Dark Mode
+  </button>
+</header>
+
+<main>
+  <section class="stats" id="stats"></section>
+
+  <section class="card">
+    <h2>Fraud Analytics Dashboard</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+      <div>
+        <h3 style="font-size:14px;margin-bottom:10px;color:#555">Fraud vs Legitimate</h3>
+        <canvas id="pieChart" height="200"></canvas>
+      </div>
+      <div>
+        <h3 style="font-size:14px;margin-bottom:10px;color:#555">Transactions by Type</h3>
+        <canvas id="barChart" height="200"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Check Transaction</h2>
+    <form id="predictForm">
+      <div class="form-row">
+        <label>Amount (₹)</label>
+        <input type="number" id="amount" placeholder="e.g. 50000" required>
+      </div>
+      <div class="form-row">
+        <label>Hour of Day (0-23)</label>
+        <input type="number" id="hour" min="0" max="23" placeholder="e.g. 2" required>
+      </div>
+      <div class="form-row">
+        <label>Transaction Type</label>
+        <select id="txn_type">
+          <option value="0">Online</option>
+          <option value="1">ATM</option>
+          <option value="2">POS</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label>Distance from Home (km)</label>
+        <input type="number" id="distance" placeholder="e.g. 500" required>
+      </div>
+      <button type="submit" class="btn-primary">Analyze Transaction</button>
+    </form>
+    <div id="result" class="result-box hidden">
+      <div id="riskMeter" style="margin-top:14px;display:none">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+          <span>Risk Score</span>
+          <span id="riskVal">0%</span>
+        </div>
+        <div style="background:#eee;border-radius:10px;height:10px;overflow:hidden">
+          <div id="riskBar" style="height:100%;border-radius:10px;transition:width 0.6s;width:0%"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+      <h2>Transaction History</h2>
+      <button onclick="exportCSV()" class="btn-primary" style="font-size:13px;padding:8px 16px">
+        Export CSV
+      </button>
+    </div>
+    <div style="display:flex;gap:10px;margin-bottom:16px">
+      <input type="text" id="searchBox"
+        placeholder="Search by amount or type..."
+        oninput="filterTable()"
+        style="flex:1;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px">
+      <select id="filterResult" onchange="filterTable()"
+        style="padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px">
+        <option value="">All Results</option>
+        <option value="FRAUD">Fraud Only</option>
+        <option value="SAFE">Safe Only</option>
+      </select>
+    </div>
+    <table id="txnTable">
+      <thead>
+        <tr>
+          <th>ID</th><th>Amount</th><th>Type</th>
+          <th>Result</th><th>Time</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="txnBody"></tbody>
+    </table>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
